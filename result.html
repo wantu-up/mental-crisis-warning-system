@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评估结果 - 心理危机智能陪伴助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 820px;
+            width: 100%;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 14px; }
+        .content { padding: 30px; }
+        .section { margin-bottom: 24px; }
+        .section-title {
+            font-size: 16px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 4px solid #667eea;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+        .info-item {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .info-item .label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+        .info-item .value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+        }
+        .risk-board {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .risk-board .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .risk-board .score-value {
+            font-size: 56px;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .risk-board .level-tag {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        .level-tag-low { background: #d4edda; color: #155724; }
+        .level-tag-medium { background: #fff3cd; color: #856404; }
+        .level-tag-high { background: #f8d7da; color: #721c24; }
+        .score-low { color: #28a745; }
+        .score-medium { color: #e0a800; }
+        .score-high { color: #dc3545; }
+        .sub-card {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 18px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 12px;
+        }
+        .sub-card .sub-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sub-card .sub-score {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .sub-card .sub-row {
+            display: flex;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+        .sub-card .sub-row .key {
+            min-width: 70px;
+            color: #888;
+        }
+        .sub-card .sub-row .val {
+            flex: 1;
+            word-break: break-all;
+        }
+        .reason-box {
+            background: #fffbea;
+            border-left: 4px solid #ffc107;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.7;
+        }
+        .transfer-alert {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #721c24;
+            line-height: 1.6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .transfer-ok {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        .transfer-alert .icon { font-size: 20px; }
+        .status-box {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 14px;
+        }
+        .status-box .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+        .footer-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        .btn-outline {
+            background: #fff;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-outline:hover {
+            background: #f8f9ff;
+            box-shadow: 0 8px 20px rgba(102,126,234,0.2);
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 20px; }
+            .content { padding: 20px; }
+            .risk-board .score-value { font-size: 44px; }
+            .sub-card .sub-title { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>评估结果详情</h1>
+        <p>学生心理风险评估单次结果</p>
+    </div>
+    <div class="content" id="contentArea">
+        <div class="status-box" id="statusBox">
+            <div class="icon">⏳</div>
+            <div>正在加载评估结果...</div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="footer-btns">
+            <a class="btn" href="/">返回首页</a>
+            <a class="btn btn-outline" href="/record.html">查看预警记录</a>
+        </div>
+    </div>
+</div>
+<script>
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '-';
+    return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
+function levelTagClass(level) {
+    if (level === '高风险') return 'level-tag-high';
+    if (level === '中风险') return 'level-tag-medium';
+    return 'level-tag-low';
+}
+
+function scoreColor(score) {
+    if (score >= 0.7) return 'score-high';
+    if (score >= 0.4) return 'score-medium';
+    return 'score-low';
+}
+
+function decodeBase64Json(b64) {
+    try {
+        const json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+    } catch (e) {
+        return null;
+    }
+}
+
+function loadData() {
+    const params = new URLSearchParams(window.location.search);
+    let data = null;
+
+    if (params.get('data')) {
+        data = decodeBase64Json(params.get('data'));
+    }
+    if (!data) {
+        try {
+            const cached = localStorage.getItem('last_assessment_result');
+            if (cached) data = JSON.parse(cached);
+        } catch (e) {}
+    }
+
+    if (!data) {
+        showError('未找到评估结果', '请从主页提交评估或从预警记录页面查看详情后再访问本页。');
+        return;
+    }
+
+    try { localStorage.setItem('last_assessment_result', JSON.stringify(data)); } catch (e) {}
+
+    renderResult(data);
+}
+
+function renderResult(d) {
+    const data = d.data || d;
+    const name = data.student_name || data.name || '-';
+    const sid = data.student_id || data.sid || '-';
+    const finalScore = Number(data.risk_score != null ? data.risk_score : data.final_score);
+    const finalLevel = data.risk_level || data.final_level || '未知';
+    const mlResult = data.ml_result || {};
+    const llmResult = data.llm_result || {};
+    const decisionReason = data.decision_reason || data.reason || '';
+    const transfer = data.transfer_triggered != null ? data.transfer_triggered : data.need_transfer;
+
+    let html = '';
+
+    html += '<div class="section">';
+    html += '<div class="section-title">学生基本信息</div>';
+    html += '<div class="info-grid">';
+    html += '<div class="info-item"><div class="label">学生姓名</div><div class="value">' + escapeHtml(name) + '</div></div>';
+    html += '<div class="info-item"><div class="label">学号</div><div class="value">' + escapeHtml(sid) + '</div></div>';
+    html += '</div></div>';
+
+    html += '<div class="section">';
+    html += '<div class="section-title">风险评估结果</div>';
+    html += '<div class="risk-board">';
+    html += '<div class="score-label">综合风险分数</div>';
+    html += '<div class="score-value">' + (isNaN(finalScore) ? '-' : finalScore.toFixed(3)) + '</div>';
+    html += '<span class="level-tag ' + levelTagClass(finalLevel) + '">' + escapeHtml(finalLevel) + '</span>';
+    html += '</div></div>';
+
+    html += '<div class="section">';
+    html += '<div class="section-title">ML 模型分析结果</div>';
+    if (mlResult && Object.keys(mlResult).length > 0) {
+        const mlScore = mlResult.risk_score != null ? Number(mlResult.risk_score) : NaN;
+        html += '<div class="sub-card">';
+        html += '<div class="sub-title"><span>机器学习模型</span><span class="sub-score ' + (isNaN(mlScore) ? '' : scoreColor(mlScore)) + '">' + (isNaN(mlScore) ? '-' : mlScore.toFixed(3)) + '</span></div>';
+        if (mlResult.source) html += '<div class="sub-row"><div class="key">来源</div><div class="val">' + escapeHtml(mlResult.source) + '</div></div>';
+        if (mlResult.risk_level) html += '<div class="sub-row"><div class="key">等级</div><div class="val">' + escapeHtml(mlResult.risk_level) + '</div></div>';
+        if (mlResult.detail) html += '<div class="sub-row"><div class="key">详情</div><div class="val">' + escapeHtml(mlResult.detail) + '</div></div>';
+        html += '</div>';
+    } else {
+        html += '<div class="sub-card"><div class="sub-row"><div class="key">状态</div><div class="val">无 ML 模型结果(可能未启用或降级为关键词匹配)</div></div></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="section">';
+    html += '<div class="section-title">LLM 分析结果</div>';
+    if (llmResult && Object.keys(llmResult).length > 0) {
+        const llmScore = llmResult.risk_score != null ? Number(llmResult.risk_score) : NaN;
+        html += '<div class="sub-card">';
+        html += '<div class="sub-title"><span>大语言模型</span><span class="sub-score ' + (isNaN(llmScore) ? '' : scoreColor(llmScore)) + '">' + (isNaN(llmScore) ? '-' : llmScore.toFixed(3)) + '</span></div>';
+        if (llmResult.risk_level) html += '<div class="sub-row"><div class="key">等级</div><div class="val">' + escapeHtml(llmResult.risk_level) + '</div></div>';
+        if (llmResult.reasoning) html += '<div class="sub-row"><div class="key">推理</div><div class="val">' + escapeHtml(llmResult.reasoning) + '</div></div>';
+        if (llmResult.reason) html += '<div class="sub-row"><div class="key">理由</div><div class="val">' + escapeHtml(llmResult.reason) + '</div></div>';
+        html += '</div>';
+    } else {
+        html += '<div class="sub-card"><div class="sub-row"><div class="key">状态</div><div class="val">无 LLM 分析结果(LLM 可能未配置或不可用)</div></div></div>';
+    }
+    html += '</div>';
+
+    if (decisionReason) {
+        html += '<div class="section">';
+        html += '<div class="section-title">决策理由</div>';
+        html += '<div class="reason-box">' + escapeHtml(decisionReason) + '</div>';
+        html += '</div>';
+    }
+
+    html += '<div class="section">';
+    html += '<div class="section-title">转人工状态</div>';
+    if (transfer) {
+        html += '<div class="transfer-alert"><span class="icon">🔔</span><span>已触发转人工流程,已通知心理辅导员介入处理。</span></div>';
+    } else {
+        html += '<div class="transfer-alert transfer-ok"><span class="icon">✅</span><span>未触发转人工,当前风险等级在可控范围内。</span></div>';
+    }
+    html += '</div>';
+
+    document.getElementById('contentArea').innerHTML = html;
+}
+
+function showError(msg, hint) {
+    document.getElementById('contentArea').innerHTML =
+        '<div class="status-box"><div class="icon">⚠️</div>'
+        + '<div>' + escapeHtml(msg) + '</div>'
+        + '<div style="font-size:12px;color:#aaa;margin-top:8px">' + escapeHtml(hint || '') + '</div></div>';
+}
+
+loadData();
+</script>
+</body>
+</html>

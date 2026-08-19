@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - 心理危机智能陪伴助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 860px;
+            width: 100%;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 14px; }
+        .content { padding: 30px; }
+        .section { margin-bottom: 28px; }
+        .section-title {
+            font-size: 16px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .section-title .tag {
+            font-size: 12px;
+            color: #999;
+            font-weight: normal;
+            background: #f0f0f0;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .config-item {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            border-left: 3px solid #667eea;
+        }
+        .config-item .label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .config-item .value {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+            font-family: Consolas, "Microsoft YaHei", monospace;
+        }
+        .config-item .value.masked {
+            color: #999;
+            letter-spacing: 2px;
+        }
+        .module-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .module-item {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .module-item .name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        .module-item .desc {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 2px;
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .status-dot.ok { background: #28a745; box-shadow: 0 0 6px rgba(40,167,69,0.5); }
+        .status-dot.err { background: #dc3545; box-shadow: 0 0 6px rgba(220,53,69,0.5); }
+        .status-dot.unknown { background: #ccc; }
+        .status-text {
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .status-text.ok { color: #28a745; }
+        .status-text.err { color: #dc3545; }
+        .status-text.unknown { color: #999; }
+        .module-right { display: flex; align-items: center; }
+        .weight-bar {
+            background: #f0f0f0;
+            border-radius: 8px;
+            height: 24px;
+            margin: 10px 0;
+            overflow: hidden;
+            display: flex;
+        }
+        .weight-ml { background: #667eea; color: #fff; }
+        .weight-llm { background: #764ba2; color: #fff; }
+        .weight-bar div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .threshold-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .threshold-item {
+            background: #f8f9ff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            border-left: 3px solid #764ba2;
+        }
+        .threshold-item .label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        .threshold-item .value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .threshold-item .hint {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .kb-box {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .kb-row {
+            display: flex;
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .kb-row .key {
+            min-width: 110px;
+            color: #888;
+        }
+        .kb-row .val {
+            flex: 1;
+            color: #444;
+            word-break: break-all;
+        }
+        .kb-row .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .badge-ok { background: #d4edda; color: #155724; }
+        .badge-err { background: #f8d7da; color: #721c24; }
+        .badge-unknown { background: #f0f0f0; color: #888; }
+        .loading-text { text-align: center; color: #999; font-size: 13px; padding: 12px; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        .note {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 20px; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>系统设置</h1>
+        <p>当前系统配置与运行状态(只读)</p>
+    </div>
+    <div class="content">
+        <!-- LLM 配置 -->
+        <div class="section">
+            <div class="section-title">LLM 配置 <span class="tag">只读</span></div>
+            <div class="config-grid">
+                <div class="config-item">
+                    <div class="label">API Key</div>
+                    <div class="value masked">sk-••••••••••••••••</div>
+                </div>
+                <div class="config-item">
+                    <div class="label">Base URL</div>
+                    <div class="value">https://api.deepseek.com/v1</div>
+                </div>
+                <div class="config-item">
+                    <div class="label">Model 名称</div>
+                    <div class="value">deepseek-chat</div>
+                </div>
+            </div>
+            <div class="note">说明:LLM 配置通过 .env 环境变量管理,出于安全考虑 API Key 仅以掩码展示。如需修改请编辑 .env 文件后重启服务。</div>
+        </div>
+
+        <!-- 风险评估参数 -->
+        <div class="section">
+            <div class="section-title">风险评估参数 <span class="tag">只读</span></div>
+            <div class="weight-bar">
+                <div class="weight-ml" style="width:60%;">ML 权重 0.6</div>
+                <div class="weight-llm" style="width:40%;">LLM 权重 0.4</div>
+            </div>
+            <div class="threshold-list">
+                <div class="threshold-item">
+                    <div class="label">ML 权重</div>
+                    <div class="value">0.6</div>
+                    <div class="hint">机器学习模型权重</div>
+                </div>
+                <div class="threshold-item">
+                    <div class="label">LLM 权重</div>
+                    <div class="value">0.4</div>
+                    <div class="hint">大语言模型权重</div>
+                </div>
+                <div class="threshold-item">
+                    <div class="label">高风险阈值</div>
+                    <div class="value" style="color:#dc3545;">≥ 0.7</div>
+                    <div class="hint">触发转人工</div>
+                </div>
+                <div class="threshold-item">
+                    <div class="label">中风险阈值</div>
+                    <div class="value" style="color:#e0a800;">≥ 0.4</div>
+                    <div class="hint">增加关怀支持</div>
+                </div>
+            </div>
+            <div class="note">说明:综合风险分数 = ML分数 × 0.6 + LLM分数 × 0.4。参数通过环境变量 ML_WEIGHT / LLM_WEIGHT / RISK_THRESHOLD_HIGH / RISK_THRESHOLD_MEDIUM 配置。</div>
+        </div>
+
+        <!-- 系统状态 -->
+        <div class="section">
+            <div class="section-title">系统状态 <span class="tag" id="versionTag">-</span></div>
+            <div class="module-list" id="moduleList">
+                <div class="loading-text">正在获取系统健康状态...</div>
+            </div>
+        </div>
+
+        <!-- 知识库状态 -->
+        <div class="section">
+            <div class="section-title">知识库状态 <span class="tag">RAG</span></div>
+            <div class="kb-box" id="kbBox">
+                <div class="loading-text">正在获取知识库状态...</div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a class="btn" href="/">返回首页</a>
+    </div>
+</div>
+<script>
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '-';
+    return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
+function dotClass(ok) {
+    if (ok === true) return 'ok';
+    if (ok === false) return 'err';
+    return 'unknown';
+}
+
+function textClass(ok) {
+    if (ok === true) return 'ok';
+    if (ok === false) return 'err';
+    return 'unknown';
+}
+
+function statusText(ok) {
+    if (ok === true) return '可用';
+    if (ok === false) return '不可用';
+    return '未知';
+}
+
+async function loadHealth() {
+    try {
+        const resp = await fetch('/api/health');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+
+        const version = data.version || '-';
+        document.getElementById('versionTag').textContent = 'v' + version;
+
+        const modules = data.modules || {};
+        const list = [
+            { key: 'llm', name: 'LLM 大模型', desc: '对话与风险分析' },
+            { key: 'rag', name: 'RAG 知识库', desc: '向量检索增强' },
+            { key: 'risk', name: '风险评估', desc: 'ML+LLM 协同打分' },
+            { key: 'agent', name: '转人工 Agent', desc: 'LangGraph 工作流' },
+            { key: 'safety', name: '安全过滤', desc: '三层安全机制' },
+            { key: 'memory', name: '会话记忆', desc: '上下文管理' },
+            { key: 'original_db', name: '原始数据库', desc: 'MySQL 入库' },
+        ];
+        let html = '';
+        list.forEach(m => {
+            const ok = modules[m.key];
+            const dc = dotClass(ok), tc = textClass(ok);
+            html += '<div class="module-item">'
+                + '<div><div class="name">' + m.name + '</div><div class="desc">' + m.desc + '</div></div>'
+                + '<div class="module-right"><span class="status-dot ' + dc + '"></span><span class="status-text ' + tc + '">' + statusText(ok) + '</span></div>'
+                + '</div>';
+        });
+        document.getElementById('moduleList').innerHTML = html;
+    } catch (e) {
+        document.getElementById('moduleList').innerHTML =
+            '<div class="loading-text" style="color:#dc3545;">接口暂未开放:无法获取 /api/health(' + escapeHtml(e.message) + ')</div>';
+    }
+}
+
+async function loadKnowledge() {
+    try {
+        const resp = await fetch('/api/knowledge/status');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+
+        const initialized = data.initialized;
+        const modAvail = data.module_available;
+        const badge = initialized
+            ? '<span class="badge badge-ok">已初始化</span>'
+            : '<span class="badge badge-err">未初始化</span>';
+        const modBadge = modAvail === true
+            ? '<span class="badge badge-ok">可用</span>'
+            : (modAvail === false ? '<span class="badge badge-err">不可用</span>' : '<span class="badge badge-unknown">未知</span>');
+
+        let html = '';
+        html += '<div class="kb-row"><div class="key">初始化状态</div><div class="val">' + badge + '</div></div>';
+        html += '<div class="kb-row"><div class="key">模块可用性</div><div class="val">' + modBadge + '</div></div>';
+        html += '<div class="kb-row"><div class="key">持久化目录</div><div class="val">' + escapeHtml(data.persist_dir) + '</div></div>';
+        html += '<div class="kb-row"><div class="key">知识库目录</div><div class="val">' + escapeHtml(data.knowledge_dir) + '</div></div>';
+        document.getElementById('kbBox').innerHTML = html;
+    } catch (e) {
+        document.getElementById('kbBox').innerHTML =
+            '<div class="loading-text" style="color:#dc3545;">接口暂未开放:无法获取 /api/knowledge/status(' + escapeHtml(e.message) + ')</div>';
+    }
+}
+
+loadHealth();
+loadKnowledge();
+</script>
+</body>
+</html>

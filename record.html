@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预警记录 - 心理危机智能陪伴助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1000px;
+            width: 100%;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 14px; }
+        .content { padding: 24px; }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .search-box input:focus { outline: none; border-color: #667eea; }
+        .search-box .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 14px;
+        }
+        .filter-box select {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .filter-box select:focus { outline: none; border-color: #667eea; }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #444;
+        }
+        tbody tr:hover { background: #f8f9ff; }
+        tbody tr:last-child td { border-bottom: none; }
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .level-low { background: #d4edda; color: #155724; }
+        .level-medium { background: #fff3cd; color: #856404; }
+        .level-high { background: #f8d7da; color: #721c24; }
+        .score-low { color: #28a745; font-weight: bold; }
+        .score-medium { color: #e0a800; font-weight: bold; }
+        .score-high { color: #dc3545; font-weight: bold; }
+        .action-link {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .action-link:hover { text-decoration: underline; }
+        .status-box {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+            font-size: 14px;
+        }
+        .status-box .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+        .status-box.error { color: #dc3545; }
+        .status-box .hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .pagination button {
+            min-width: 36px;
+            height: 36px;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            color: #666;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: all 0.2s;
+            padding: 0 10px;
+        }
+        .pagination button:hover:not(:disabled) {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        .pagination button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-color: transparent;
+        }
+        .pagination button:disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        .page-info {
+            font-size: 13px;
+            color: #999;
+            margin-left: 12px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn-home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 20px; }
+            .content { padding: 16px; }
+            th, td { padding: 10px 8px; font-size: 13px; }
+            .page-info { width: 100%; text-align: center; margin-left: 0; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>心理预警记录</h1>
+        <p>学生心理风险评估历史记录查询</p>
+    </div>
+    <div class="content">
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="按学号 / 姓名搜索">
+            </div>
+            <div class="filter-box">
+                <select id="levelFilter">
+                    <option value="">全部风险等级</option>
+                    <option value="低风险">低风险</option>
+                    <option value="中风险">中风险</option>
+                    <option value="高风险">高风险</option>
+                </select>
+            </div>
+            <button class="btn" onclick="loadRecords(1)">查询</button>
+        </div>
+        <div id="tableArea">
+            <div class="status-box" id="statusBox">
+                <div class="icon">⏳</div>
+                <div>正在加载预警记录...</div>
+            </div>
+        </div>
+        <div id="paginationArea"></div>
+    </div>
+    <div class="footer">
+        <a class="btn-home" href="/">返回首页</a>
+    </div>
+</div>
+<script>
+let currentPage = 1;
+let totalPages = 1;
+let totalCount = 0;
+
+const PAGE_SIZE = 10;
+
+function levelClass(level) {
+    if (level === '高风险') return 'level-high';
+    if (level === '中风险') return 'level-medium';
+    return 'level-low';
+}
+
+function scoreClass(score) {
+    if (score >= 0.7) return 'score-high';
+    if (score >= 0.4) return 'score-medium';
+    return 'score-low';
+}
+
+function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+}
+
+function renderTable(records) {
+    if (!records || records.length === 0) {
+        return '<div class="status-box"><div class="icon">📭</div><div>暂无预警记录</div><div class="hint">可尝试调整搜索条件或筛选等级</div></div>';
+    }
+    let html = '<div class="table-wrap"><table>';
+    html += '<thead><tr>'
+        + '<th>学号</th><th>姓名</th><th>风险分数</th><th>风险等级</th><th>评估时间</th><th>操作</th>'
+        + '</tr></thead><tbody>';
+    records.forEach(r => {
+        const score = Number(r.risk_score || r.score || 0).toFixed(3);
+        const level = r.risk_level || r.level || '未知';
+        const time = r.assessment_time || r.created_at || r.time || '-';
+        html += '<tr>'
+            + '<td>' + escapeHtml(r.student_id || r.sid || '-') + '</td>'
+            + '<td>' + escapeHtml(r.student_name || r.name || '-') + '</td>'
+            + '<td><span class="' + scoreClass(Number(r.risk_score || r.score || 0)) + '">' + score + '</span></td>'
+            + '<td><span class="level-badge ' + levelClass(level) + '">' + escapeHtml(level) + '</span></td>'
+            + '<td>' + escapeHtml(time) + '</td>'
+            + '<td><span class="action-link" onclick="viewDetail(' + JSON.stringify(JSON.stringify(r)).replace(/"/g, '&quot;') + ')">查看详情</span></td>'
+            + '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+}
+
+function renderPagination() {
+    const area = document.getElementById('paginationArea');
+    if (totalPages <= 1 && totalCount === 0) { area.innerHTML = ''; return; }
+    let html = '<div class="pagination">';
+    html += '<button onclick="goPage(1)" ' + (currentPage <= 1 ? 'disabled' : '') + '>首页</button>';
+    html += '<button onclick="goPage(' + (currentPage - 1) + ')" ' + (currentPage <= 1 ? 'disabled' : '') + '>上一页</button>';
+    const start = Math.max(1, currentPage - 2);
+    const end = Math.min(totalPages, currentPage + 2);
+    for (let i = start; i <= end; i++) {
+        html += '<button class="' + (i === currentPage ? 'active' : '') + '" onclick="goPage(' + i + ')">' + i + '</button>';
+    }
+    html += '<button onclick="goPage(' + (currentPage + 1) + ')" ' + (currentPage >= totalPages ? 'disabled' : '') + '>下一页</button>';
+    html += '<button onclick="goPage(' + totalPages + ')" ' + (currentPage >= totalPages ? 'disabled' : '') + '>末页</button>';
+    html += '<span class="page-info">第 ' + currentPage + ' / ' + totalPages + ' 页,共 ' + totalCount + ' 条</span>';
+    html += '</div>';
+    area.innerHTML = html;
+}
+
+function goPage(p) {
+    if (p < 1 || p > totalPages) return;
+    loadRecords(p);
+}
+
+function viewDetail(recordJson) {
+    try {
+        const r = JSON.parse(recordJson);
+        const data = btoa(unescape(encodeURIComponent(JSON.stringify(r))));
+        window.location.href = '/result.html?data=' + data;
+    } catch (e) {
+        alert('详情数据解析失败');
+    }
+}
+
+function showError(msg, hint) {
+    document.getElementById('tableArea').innerHTML =
+        '<div class="status-box error"><div class="icon">⚠️</div>'
+        + '<div>' + escapeHtml(msg) + '</div>'
+        + '<div class="hint">' + escapeHtml(hint || '') + '</div></div>';
+    document.getElementById('paginationArea').innerHTML = '';
+}
+
+async function loadRecords(page) {
+    currentPage = page || 1;
+    const keyword = document.getElementById('searchInput').value.trim();
+    const level = document.getElementById('levelFilter').value;
+
+    document.getElementById('tableArea').innerHTML =
+        '<div class="status-box"><div class="icon">⏳</div><div>正在加载预警记录...</div></div>';
+    document.getElementById('paginationArea').innerHTML = '';
+
+    try {
+        const params = new URLSearchParams({
+            page: currentPage,
+            page_size: PAGE_SIZE
+        });
+        if (keyword) params.append('keyword', keyword);
+        if (level) params.append('risk_level', level);
+
+        const resp = await fetch('/api/records?' + params.toString());
+        if (!resp.ok) {
+            throw new Error('HTTP ' + resp.status);
+        }
+        const data = await resp.json();
+        const records = data.records || data.data || data.list || [];
+        totalCount = data.total || data.total_count || records.length;
+        totalPages = data.total_pages || data.pages || Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+        document.getElementById('tableArea').innerHTML = renderTable(records);
+        renderPagination();
+    } catch (e) {
+        showError('接口暂未开放', '无法连接 /api/records 接口:' + e.message + '。该接口可能尚未实现,请确认后端服务是否已启用记录查询功能。');
+    }
+}
+
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') loadRecords(1);
+});
+document.getElementById('levelFilter').addEventListener('change', function() { loadRecords(1); });
+
+loadRecords(1);
+</script>
+</body>
+</html>

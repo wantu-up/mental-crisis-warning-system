@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Environment variables (contains API keys)
+.env
+
+# Database
+*.db
+*.sqlite3
+data/database.db
+
+# Vector DB (generated, not source)
+chroma_db/
+
+# Model files (large binary)
+*.pkl
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Evaluation results
+evaluation/results/

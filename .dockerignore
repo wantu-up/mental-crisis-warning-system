@@ -1,0 +1,76 @@
+# ==========================================
+# .dockerignore - 排除不必要文件进入构建上下文
+# ==========================================
+# 作用: 减小构建上下文 / 加速构建 / 避免敏感信息与缓存打进镜像
+
+# --- Python 缓存与字节码 ---
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+
+# --- 打包产物 ---
+build/
+dist/
+develop-eggs/
+sdist/
+wheels/
+*.whl
+
+# --- 虚拟环境 ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- 版本控制 ---
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# --- 运行时数据与缓存 (通过 volume 挂载, 不打进镜像) ---
+chroma_db/
+logs/
+data/
+*.log
+
+# --- 大体积模型与数据集 (按需挂载, 不打进镜像) ---
+*.pkl
+*.xlsx
+*.h5
+*.bin
+*.safetensors
+
+# --- 环境配置 (含密钥, 绝不打进镜像) ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE / 编辑器 / 系统 ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Docker 自身文件 (避免递归打包) ---
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# --- 文档 (除知识库文档, 其余无需进镜像) ---
+*.md
+!knowledge_base/**/*.md
+!UPGRADE_GUIDE.md
+
+# --- 评估结果 ---
+evaluation/results/

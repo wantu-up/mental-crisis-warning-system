@@ -1,0 +1,16 @@
+# ==========================================
+# 心理危机智能陪伴助手 - Python 依赖 (聚合文件)
+# ==========================================
+# 本地开发: pip install -r requirements.txt (安装全部依赖)
+# Docker 构建: Dockerfile 分两阶段安装 (核心 -> AI增强)
+#   - requirements-core.txt : 基础功能可用, 构建快, 镜像小
+#   - requirements-ai.txt   : RAG/Embedding/评估, 体积大, 可选
+#
+# 说明: redis 已移除 (代码改用内存版 SessionMemory, 无外部依赖)
+#       docker SDK 已移除 (运行时未使用)
+
+# --- 核心依赖 (Stage 1) ---
+-r requirements-core.txt
+
+# --- AI 增强依赖 (Stage 2, 可选) ---
+-r requirements-ai.txt

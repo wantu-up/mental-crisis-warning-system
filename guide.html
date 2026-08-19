@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用指南 - 心理危机智能陪伴助手</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 960px;
+            width: 100%;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 14px; }
+        .content { padding: 30px; }
+        .section { margin-bottom: 32px; }
+        .section-title {
+            font-size: 18px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #667eea;
+            line-height: 1.4;
+        }
+        .section-desc {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.2);
+        }
+        .feature-card .icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .feature-card h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+        }
+        .step-list li {
+            position: relative;
+            padding: 14px 16px 14px 56px;
+            margin-bottom: 12px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+        .step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .page-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .page-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 14px 16px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+        .page-item .label {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 110px;
+            font-size: 14px;
+        }
+        .page-item .desc {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .arch-box {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 13px;
+            color: #444;
+            line-height: 1.9;
+        }
+        .arch-box code {
+            background: #eef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #764ba2;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+        }
+        .arch-flow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        .arch-flow .node {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 16px;
+            white-space: nowrap;
+        }
+        .arch-flow .arrow { color: #999; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 12px 36px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+        .note {
+            background: #fffbea;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 20px; }
+            .content { padding: 20px; }
+            .page-item { flex-direction: column; gap: 4px; }
+            .page-item .label { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>使用指南</h1>
+        <p>心理危机智能陪伴助手 v2.0 | 功能介绍与使用说明</p>
+    </div>
+    <div class="content">
+        <!-- 系统功能概览 -->
+        <div class="section">
+            <div class="section-title">一、系统功能概览</div>
+            <p class="section-desc">本系统面向高校学生心理健康场景,集成了心理测评、AI 陪伴对话、智能风险评估与心理知识库四大核心模块,帮助快速识别学生心理危机并及时响应。</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>心理测评</h3>
+                    <p>学生填写姓名、学号与心理自述文本,系统自动进行风险打分并入库,生成预警记录。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <h3>AI 对话</h3>
+                    <p>实时陪伴式对话,结合上下文记忆与知识库检索,给出温暖专业的回复,并实时评估风险。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚠️</div>
+                    <h3>风险评估</h3>
+                    <p>ML 机器学习模型 + LLM 大模型协同打分,加权融合后输出风险分数与风险等级。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📚</div>
+                    <h3>知识库</h3>
+                    <p>内置心理危机干预与 CBT 自助技巧文档,通过 RAG 向量检索为对话提供专业参考。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 使用流程说明 -->
+        <div class="section">
+            <div class="section-title">二、使用流程说明</div>
+            <p class="section-desc">建议按以下顺序使用本系统,完整覆盖从测评到响应的全流程。</p>
+            <ol class="step-list">
+                <li>进入主页(submit.html),在"心理测评"页签填写学生姓名、学号和心理自述文本。</li>
+                <li>点击"提交评估",系统调用 ML+LLM 协同模型进行风险打分,结果自动写入数据库。</li>
+                <li>在评估结果中查看风险分数、风险等级、ML/LLM 子分数及决策理由,高风险会自动触发转人工。</li>
+                <li>切换至"AI 对话"页签,学生可随时与 AI 陪伴助手交流,系统实时评估每条消息的风险。</li>
+                <li>前往"预警记录"页面(record.html),按学号或姓名查询历史预警记录,按风险等级筛选。</li>
+                <li>前往"系统设置"页面(setting.html),查看 LLM 配置、风险评估参数与各模块可用性。</li>
+            </ol>
+            <div class="note">提示:高风险(分数 ≥ 0.7)会自动触发转人工流程,通知心理辅导员介入;中风险(0.4 ~ 0.7)会在对话中增加关怀支持。</div>
+        </div>
+
+        <!-- 各页面功能介绍 -->
+        <div class="section">
+            <div class="section-title">三、各页面功能介绍</div>
+            <div class="page-intro">
+                <div class="page-item">
+                    <div class="label">submit.html</div>
+                    <div class="desc">主页。提供"心理测评"与"AI 对话"两个页签,是日常使用的主入口。</div>
+                </div>
+                <div class="page-item">
+                    <div class="label">guide.html</div>
+                    <div class="desc">本页面。系统功能介绍与使用流程说明,帮助新用户快速上手。</div>
+                </div>
+                <div class="page-item">
+                    <div class="label">record.html</div>
+                    <div class="desc">预警记录页面。按学号/姓名搜索,按风险等级筛选,展示学生预警列表与分页。</div>
+                </div>
+                <div class="page-item">
+                    <div class="label">result.html</div>
+                    <div class="desc">评估结果详情页。展示单次评估的学生信息、风险分数、ML/LLM 子结果、决策理由与是否转人工。</div>
+                </div>
+                <div class="page-item">
+                    <div class="label">setting.html</div>
+                    <div class="desc">系统设置页面。展示 LLM 配置、风险评估参数、系统健康状态与知识库状态。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术架构说明 -->
+        <div class="section">
+            <div class="section-title">四、技术架构说明(简版)</div>
+            <div class="arch-box">
+                <p><strong>后端:</strong> <code>FastAPI</code> + <code>Uvicorn</code>,采用延迟加载设计,AI 模块按需初始化,缺失时自动降级,不影响基础功能。</p>
+                <p><strong>前端:</strong> 纯 <code>HTML</code> + <code>CSS</code> + <code>JavaScript</code>,无外部 CDN 依赖,蓝紫色渐变主题,响应式适配手机与电脑。</p>
+                <p><strong>风险评估:</strong> <code>ML 模型(KNN/关键词)</code> + <code>LLM 大模型</code> 加权融合,权重默认 ML=0.6 / LLM=0.4。</p>
+                <p><strong>知识库:</strong> <code>Chroma</code> 向量数据库 + <code>BAAI/bge-large-zh</code> Embedding + RAG 检索增强生成。</p>
+                <p><strong>安全机制:</strong> 三层安全过滤(输入拦截 / Prompt 约束 / 输出二次审核)+ 敏感词词表。</p>
+                <p><strong>转人工:</strong> <code>LangGraph</code> 编排的 Agent 工作流,高风险自动通知辅导员并生成陪伴话术。</p>
+                <div class="arch-flow">
+                    <span class="node">用户输入</span>
+                    <span class="arrow">→</span>
+                    <span class="node">安全过滤</span>
+                    <span class="arrow">→</span>
+                    <span class="node">ML+LLM 风险评估</span>
+                    <span class="arrow">→</span>
+                    <span class="node">RAG 知识检索</span>
+                    <span class="arrow">→</span>
+                    <span class="node">LLM 生成</span>
+                    <span class="arrow">→</span>
+                    <span class="node">输出审核</span>
+                    <span class="arrow">→</span>
+                    <span class="node">高风险转人工</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a class="btn" href="/">返回首页</a>
+    </div>
+</div>
+</body>
+</html>
